@@ -1,26 +1,22 @@
-# 机器学习能预测美国国债利率吗？
+# formal-finance
 
-**2 年期和 10 年期：不能，多数时候比直接假设“利率不变”还差。10 年减 2 年的利差：能一点，但优势很小，其中一部分老办法也做得到。**
+用公开数据、预先写定的方案和可以重跑的代码，检验金融里的说法。
 
-用 1985 年至 2026 年 11 月的公开数据，让机器学习与当时能选出的最强传统模型逐月对决。样本外评估从 1997 年开始，约 350 个月。
+每项研究是一个独立的文件夹，自带论文、代码、数据、方案和说明。赢了、输了、测不出来，都照实登记。
 
-📄 **[论文全文（PDF）](paper/paper.pdf)** ・ 📊 [数据说明](data/README.md) ・ 🔒 [预先写定的方案与改动记录](PROTOCOL.md)
+名字里的 formal 指流程：先定方案，再看结果。这里没有 Lean 之类的形式化证明。
 
-![主要结果](figures/fig1_headline.png)
+## 研究成果
 
-## 三个结论
+| 编号 | 研究 | 结论 | 论文 | 核查 |
+|---|---|---|---|---|
+| 001 | [`ust-yield-ml/`](ust-yield-ml/)<br>机器学习能否预测美国国债利率 | 2 年期和 10 年期全部输给最强传统模型；10 年减 2 年利差误差低 2% 至 5%，优势不牢固 | [PDF](ust-yield-ml/paper/paper.pdf) | [C2](#核查等级) |
 
-**1. 利率往哪走，机器学习输了。** 2 年期和 10 年期、四个期限共八个组合，误差全部高于传统基准，10 年期 12 个月高出 28%。
+### 001 的主要结果
 
-**2. 曲线变陡还是变平，有一些可预测性。** 误差比“利率不变”低 3% 至 11%，但比最强传统模型只低 2% 至 5%，只有 1 个月期限在 5% 水平显著。考虑全部 84 次比较后，整组检验的 p 值是 0.08。起作用的是线性的岭回归，不是随机森林或 LightGBM。
+![机器学习与最强传统模型的误差对比](ust-yield-ml/figures/fig1_headline.png)
 
-**3. 检验方式比模型重要得多。** 同一个随机森林，换成随机交叉验证，12 个月的误差就“降低”一半以上，来自信息泄漏。
-
-![信息泄漏](figures/fig4_leakage.png)
-
-## 数字
-
-机器学习误差 ÷ 最强传统模型误差，低于 1 才算赢：
+机器学习误差 ÷ 最强传统模型误差，低于 1 才算赢。样本外评估为 1997 年至 2026 年：
 
 | 目标 | 1 个月 | 3 个月 | 6 个月 | 12 个月 |
 |---|---|---|---|---|
@@ -28,71 +24,58 @@
 | 10 年期 | 1.021 | 1.059 | 1.185 | 1.281 |
 | 10 年减 2 年利差 | **0.977**\* | **0.980** | **0.946** | **0.954** |
 
-\* 单侧 p 值低于 0.05。
+\* 单侧 p 值低于 0.05，未做多重比较调整。考虑全部 84 次比较后，整组检验的 p 值是 0.08。
 
-## 扣掉成本后能赚钱吗
+## 浏览这个仓库
 
-按月调仓，单边成本 0.5 个基点，限制杠杆后的夏普比率：
+| 想做什么 | 看哪里 |
+|---|---|
+| 读某项研究 | 上表里的文件夹，先看它的 `README.md` |
+| 看还有哪些想法、做到哪一步 | [`IDEAS.md`](IDEAS.md) |
+| 看改过什么、更正过什么 | [`HISTORY.md`](HISTORY.md) |
+| 开始一项新研究 | [`templates/study/`](templates/study/) |
 
-| 标的 | 机器学习 | 最强传统模型 | 一直做多（或做陡） |
-|---|---|---|---|
-| 2 年期 | 0.48 | 0.53 | 0.49 |
-| 10 年期 | 0.26 | 0.49 | 0.40 |
-| 利差 | **0.64** | 0.35 | 0.09 |
+## 想法怎么变成研究
 
-利差的优势并不牢固：信号再晚一个月，夏普比率降到 0.51，与传统模型的差异不再显著。
-
-![策略收益](figures/fig5_backtest.png)
-
-<details>
-<summary><b>全部模型的成绩单</b></summary>
-
-![全部模型](figures/fig2_all_models.png)
-
-蓝色比“利率不变”更准，橙色更差。
-
-</details>
-
-<details>
-<summary><b>分时期的表现</b></summary>
-
-![分时期](figures/fig3_subperiods.png)
-
-</details>
-
-## 怎么比的
-
-- **基准：** 9 个传统模型加它们的等权平均，包括利率不变、AR、VAR、Diebold-Li 及其变体。每个月只看过往误差，滚动选出最强的一个。
-- **机器学习：** 岭回归、随机森林、LightGBM，超参数事先固定，不调参，用同一规则滚动选择。
-- **防泄漏：** 目标值尚未实现的样本不进训练；宏观数据只用基本不修订的序列，并滞后一个月。
-- **检验：** Diebold-Mariano、Clark-West、Reality Check，另有打乱目标和多滞后一个月两项反向检查。
-
-## 重跑
-
-```bash
-pip install -r requirements.txt
-./run_all.sh
+```
+想法  →  已立项  →  进行中  →  已完成
+              ↘ 放弃（写明原因，不删除）
 ```
 
-4 核电脑约需 25 分钟。图表和论文需要系统里有文泉驿正黑字体。
+1. **想法：** 在 [`IDEAS.md`](IDEAS.md) 加一行，写清要回答的问题，一句话就够。
+2. **已立项：** 把 `templates/study/` 复制成新文件夹，填好 `PROTOCOL.md`，**单独提交一次**。这样提交记录就能证明方案先于结果。
+3. **进行中：** 方案若要改，在 `PROTOCOL.md` 末尾追加，并注明是在看到结果之前还是之后，不改写原文。
+4. **已完成：** 达到 C1 以上，再登记到上面的成果表，并在 [`HISTORY.md`](HISTORY.md) 记一笔。
 
-| 目录 | 内容 |
+编号从想法阶段就分配，不重复使用，放弃的也保留。文件夹用简短的英文小写名，如 `ust-yield-ml`。
+
+## 核查等级
+
+| 等级 | 含义 |
 |---|---|
-| `paper/` | 论文 PDF 与 Typst 源文件 |
-| `code/` | 数据处理、模型、检验、回测、作图 |
-| `data/raw/` | 从 FRED 页面读取的原始数值 |
-| `data/processed/` | 整理后的面板与特征 |
-| `results/` | 误差表、显著性、逐月预测值、回测收益 |
+| C0 | 有结果，还没有核查 |
+| C1 | 从仓库里的数据和代码能重跑出同样的结果 |
+| C2 | C1，并通过防偷看未来检查，做过显著性检验和反向检查 |
+| C3 | C2，并有未参与该研究的人独立复核 |
 
-## 已知局限
+C2 仍可能有错：数据、代码和检查都由同一方完成。目前没有研究达到 C3。
 
-- 原始数据是从 FRED 表格页读取的，每月只取最后一周的均值，不是完整的日度文件。
-- 宏观变量只有五个基本不修订的序列，没有用到历史版本数据库。
-- 没有测试无套利仿射模型、调查预测和神经网络。
-- 三十年只有几轮利率周期，长期限的结论不确定性很大。
+## 结果是怎么产生的
 
-数据整理、代码、计算和论文初稿由人工智能助手完成，未经同行评审。仅供研究，不构成投资建议。
+001 的数据整理、代码、计算、图表和论文由 Claude（Anthropic 的人工智能模型）完成，选题和基准要求由仓库所有者提出。未经同行评审，也没有人逐行复核。
+
+各项研究已知的局限写在各自的 `README.md` 里。
+
+## 版本与引用
+
+已发布的结论不会悄悄改动。更正和撤回都记在 [`HISTORY.md`](HISTORY.md)，旧版本可以从提交记录里找到。引用某项研究时，请用它文件夹里 `README.md` 的 BibTeX，并注明所用的提交。
+
+## 许可证
+
+尚未选定，在此之前保留所有权利。原始数据来自美国政府机构，来源见各研究的 `data/README.md`。
+
+仅供研究，不构成投资建议。
 
 ---
 
-**In English.** We test whether machine learning beats the best traditional model, chosen in real time, at forecasting US Treasury yields from 1997 to 2026. It loses for the 2-year and 10-year yields at every horizon. For the 10y–2y spread it cuts errors by 3–11% versus no change but only 2–5% versus the traditional benchmark, and the gain comes from ridge regression rather than tree ensembles. The paper is in Chinese with an English abstract.
+**In English.** formal-finance tests claims in finance with public data, protocols fixed in advance and code that can be rerun. Each folder is a self-contained study. Study 001 asks whether machine learning beats the best traditional model at forecasting US Treasury yields: it loses for the 2-year and 10-year yields at every horizon, and wins narrowly on the 10y–2y spread. "Formal" refers to the process; nothing here is a machine-checked proof. The work was produced by Claude, an AI model, and has not been peer reviewed.

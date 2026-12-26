@@ -63,7 +63,7 @@
 
 #heading(numbering: none)[数据与代码]
 
-全部代码、读取的原始数据、逐月预测值和结果表都在本文所在的 GitHub 仓库 `formal-finance` 中，运行 `run_all.sh` 可以重现。
+全部代码、读取的原始数据、逐月预测值和结果表都在 GitHub 仓库 `formal-finance` 的 `ust-yield-ml` 文件夹中，运行 `run_all.sh` 可以重现。
 
 #heading(numbering: none)[声明]
 
