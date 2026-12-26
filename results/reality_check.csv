@@ -1,0 +1,3 @@
+benchmark,comparisons,best,max_t,p
+RW,84,"('slope', np.int64(6), 'ML_avg')",3.0044240209372557,0.02
+Trad_sel,84,"('slope', np.int64(6), 'Ridge')",2.6018845097912244,0.078

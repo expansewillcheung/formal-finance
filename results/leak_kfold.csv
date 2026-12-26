@@ -1,0 +1,13 @@
+check,target,h,model,n,ratio,rmse_bp
+kfold,y2,1,RF_YM,358,0.9773,22.8778
+kfold,y2,3,RF_YM,356,0.7630,36.1158
+kfold,y2,6,RF_YM,353,0.5787,42.8773
+kfold,y2,12,RF_YM,347,0.4598,55.6974
+kfold,y10,1,RF_YM,358,1.0444,25.6592
+kfold,y10,3,RF_YM,356,0.8308,35.4470
+kfold,y10,6,RF_YM,353,0.6487,38.9262
+kfold,y10,12,RF_YM,347,0.5336,44.1833
+kfold,slope,1,RF_YM,358,0.9968,16.7620
+kfold,slope,3,RF_YM,356,0.7566,22.7524
+kfold,slope,6,RF_YM,353,0.5778,26.6101
+kfold,slope,12,RF_YM,347,0.4644,35.0521

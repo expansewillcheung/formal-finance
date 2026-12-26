@@ -1,0 +1,7 @@
+data,target,autocorr,ar1_ratio,rf_ratio
+month_end,y2,0.1932,0.9867,1.0051
+month_end,y10,0.0355,1.0090,1.0336
+month_end,slope,0.0779,1.0034,0.9949
+month_average,y2,0.4083,0.9168,0.9644
+month_average,y10,0.2312,0.9805,1.0509
+month_average,slope,0.3218,0.9537,0.9506
