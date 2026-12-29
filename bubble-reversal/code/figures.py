@@ -34,4 +34,14 @@ def fig3():
             a.text(r,top*.97,f" 真实 {r:.1f}\n p = {float(s[pk]):.2f}",va="top",ha="left",fontsize=10); a.set_title(f"{tn}，{gn}",fontsize=10.5,color=INK,loc="left"); a.grid(axis="x",visible=False); lo,hi=min(d.min(),r),max(d.max(),r); a.set_xlim(lo-.5,hi+(hi-lo)*.22)
     for a in ax[:,0]: a.set_ylabel("占随机结果的 %")
     fig.tight_layout(); save("fig3_placebo")
-if __name__=="__main__": fig1(); fig2(); fig3()
+def fig4():
+    Q=pd.read_csv(R+"earn_R2.csv"); S=pd.read_csv(R+"referee2.csv").set_index(["检验","项"]); N=pd.read_csv(R+"earn_nets.csv",index_col=0); N.index=pd.PeriodIndex(N.index,freq="M")
+    q=lambda w:Q[(Q.定义=="双超")&(Q.口径=="主")&(Q.对照=="超预期且涨")&(Q.月==6)&(Q.窗口==w)].iloc[0]; s1=lambda k:S.loc[("S1",k)]
+    rows=[("个股，窗口内",*q("内")[["差","下","上"]]),("个股，窗口外",*q("外")[["差","下","上"]]),("行业 ETF，窗口内",*s1("窗口内 6 个月")[["值","下","上"]]),("行业 ETF，全部月份",*s1("全部月份 6 个月")[["值","下","上"]])]
+    fig,(a,b)=plt.subplots(1,2,figsize=(10,3.8),gridspec_kw=dict(width_ratios=[1.05,1])); y=np.arange(4)[::-1]
+    for i,(l,d,lo,hi) in zip(y,rows): a.plot([lo,hi],[i,i],color=BLUE,lw=2,solid_capstyle="round"); a.plot(d,i,"o",color=BLUE,ms=8,mec="white",mew=1.5); a.text(d,i+.17,f"{d:+.1f}".replace("-","−"),ha="center",fontsize=10,zorder=5,bbox=dict(fc="white",ec="none",pad=.8))
+    a.axvline(0,color=INK,lw=1,zorder=1); a.set_yticks(y,[r[0] for r in rows]); a.set_ylim(-.6,3.6); a.set_xlim(-9,17); a.grid(axis="y",visible=False); a.tick_params(axis="y",length=0,labelcolor=INK)
+    a.set_xlabel("好消息失灵后 6 个月的超额收益，减去好消息照常推涨后（百分点）",fontsize=9.5); a.set_title("猜想要求在 0 的左边，实际没有",fontsize=11.5,color=INK,loc="left")
+    for k,c,l in (("E1 持有",ORG,"一直持有"),("SPY",GREY,"SPY"),("E2 失灵即退",BLUE,"失灵就退出")): z=pd.concat([pd.Series([1.],[N.index[0]-1]),(1+N[k]).cumprod()]); b.plot(z.index.to_timestamp(how="end"),z.values,color=c,lw=2 if k!="SPY" else 1.6,label=l); b.annotate(l,(z.index[-1].to_timestamp(how="end"),z.iloc[-1]),xytext=(5,0),textcoords="offset points",va="center",fontsize=10)
+    b.set_ylabel("1 元变成多少"); b.set_xlim(right=pd.Timestamp("2028-04-01")); b.set_xticks([pd.Timestamp(f"{q}-01-01") for q in range(2021,2028)],[str(q) for q in range(2021,2028)]); b.set_title("80 家公司，2020-08 至 2026-11，扣成本后",fontsize=11.5,color=INK,loc="left"); fig.tight_layout(); save("fig4_earnings")
+if __name__=="__main__": fig1(); fig2(); fig3(); fig4()

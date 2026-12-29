@@ -40,3 +40,15 @@ tab("t6.typ","9",["门槛","起始","一直持有","只退出","逐月切换","�
 Q=pd.read_csv(R+"referee.csv"); b=lambda a,k:Q[(Q.组==a)&(Q.项==k)].iloc[0]; iv2=lambda q:f"{n(q.差)} [{n(q.低)}, {n(q.高)}]"
 rows=[[f"亮灯后 {h} 个月"]+[iv2(b(x,f"{h} 个月")) for x in g] for h in (1,3,6,12)]+[["　其中海外成分为主（1 个月）","–","–",iv2(b("BC","海外成分为主"))],["　其余（1 个月）","–","–",iv2(b("BC","其余"))]]
 tab("t8.typ","4",["累计超额收益之差","原 20 只","留出 12 只","合并 32 只"],rows)
+
+E=pd.read_csv(R+"earn_R2.csv"); S=pd.read_csv(R+"referee2.csv").set_index(["检验","项"]); Bp=pd.read_csv(R+"earn_posthoc_bad.csv").set_index("月"); iv3=lambda d,a,b:f"{n(d)} [{n(a)}, {n(b)}]"
+def r2(w): q=E[(E.定义=="双超")&(E.口径=="主")&(E.对照=="超预期且涨")&(E.窗口==w)].set_index("月"); return [iv3(q.差[h],q.下[h],q.上[h]) for h in (1,3,6,12)]
+s1=lambda k:[iv3(*S.loc[("S1",f"{k} {h} 个月")][["值","下","上"]]) for h in (1,3,6)]+["–"]
+tab("t9.typ","5",["失灵后减照常推涨后","1 个月","3 个月","6 个月","12 个月"],[["个股，过热窗口内"]+r2("内"),["个股，窗口外"]+r2("外"),["行业 ETF，窗口内"]+s1("窗口内"),["行业 ETF，全部月份"]+s1("全部月份")])
+Q=pd.read_csv(R+"earn_R4.csv").set_index("规则"); rows=[]
+for k,l in (("E1 持有","E1 窗口内一直持有"),("E2 失灵即退","E2 失灵就退出"),("SPY","SPY"),("E3 做空失灵 借券1%","E3 做空失灵股，借券 1%"),("E3 做空失灵 借券5%","E3 做空失灵股，借券 5%"),("E4 坏消息即退(事后)","E4 坏消息就退出（事后）"),("E5 做空坏消息(事后) 借券1%","E5 做空坏消息股，借券 1%（事后）"),("E5 做空坏消息(事后) 借券5%","E5 做空坏消息股，借券 5%（事后）")):
+    q=Q.loc[k]; rows.append([l,n(q.年化净收益),n(q.年化波动),n(q.夏普,2),n(q.最大回撤),n(q.减E1年化),n(q.t,2)])
+tab("t10.typ","7",["规则","年化净收益","波动","夏普","最大回撤","减 E1","t"],rows)
+C=pd.read_csv(R+"real_costs.csv"); V=C[C.规则=="V9 失灵即空"]; f=lambda g,c,b:V[(V.组==g)&(V.成本.str.startswith(c))&(V.借券==b)].iloc[0]
+rows=[[l+f"，借券 {b:g}%"]+[z for g in ("B","C","BC") for z in (n(f(g,c,b).年化),n(f(g,c,b).t,2))] for c,l in (("原","原假设 0.10%"),("A","官网价差的一半"),("B","偏高的压力价差")) for b in (1,3.5,5)]
+tab("t11.typ","7",["单边成本与借券费","原 20 只","t","留出 12 只","t","合并 32 只","t"],rows)

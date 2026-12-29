@@ -1,0 +1,56 @@
+年化总回报： 43 个数，绝对差中位数 0.011，最大 0.120 个百分点；超过 0.5 的：
+Empty DataFrame
+Columns: [代码, 来源, 截止, 年数, 官网年化%, 本文年化%, 差(百分点)]
+Index: []
+      代码               来源       截止  年数  官网年化%  本文年化%  差(百分点)
+0    XBI         ssga.com  2026-09   1  58.10  58.06   -0.04
+1    XBI         ssga.com  2026-09   3  29.52  29.53    0.01
+2    XBI         ssga.com  2026-09   5   4.77   4.77    0.00
+3    XBI         ssga.com  2026-09  10   9.20   9.21    0.01
+4    XME         ssga.com  2026-09   1  11.49  11.48   -0.01
+5    XME         ssga.com  2026-09   3  26.04  26.04    0.00
+6    XME         ssga.com  2026-09   5  20.99  20.98   -0.01
+7    XME         ssga.com  2026-09  10  15.97  16.00    0.03
+8    XOP         ssga.com  2026-11   1  30.90  30.94    0.04
+9    XOP         ssga.com  2026-11   3  10.12  10.15    0.03
+10   XOP         ssga.com  2026-11   5  14.79  14.77   -0.02
+11   XOP         ssga.com  2026-11  10   2.21   2.22    0.01
+12  ICLN    blackrock.com  2026-09   1  10.98  10.98    0.00
+13  ICLN    blackrock.com  2026-09   3   6.76   6.76   -0.00
+14  ICLN    blackrock.com  2026-09   5  -3.44  -3.45   -0.01
+15  ICLN    blackrock.com  2026-09  10   8.14   8.14    0.00
+16   LIT  globalxetfs.com  2026-11   1 -10.89 -10.88    0.01
+17   LIT  globalxetfs.com  2026-11   3   6.56   6.55   -0.01
+18   LIT  globalxetfs.com  2026-11   5  -8.84  -8.84   -0.00
+19   LIT  globalxetfs.com  2026-11  10  10.20  10.20   -0.00
+20   URA  globalxetfs.com  2026-11   1 -30.89 -30.94   -0.05
+21   URA  globalxetfs.com  2026-11   3   5.65   5.58   -0.07
+22   URA  globalxetfs.com  2026-11   5   7.79   7.73   -0.06
+23   URA  globalxetfs.com  2026-11  10  12.83  12.80   -0.03
+24  COPX  globalxetfs.com  2026-11   1  -0.33  -0.30    0.03
+25  COPX  globalxetfs.com  2026-11   3  24.44  24.43   -0.01
+26  COPX  globalxetfs.com  2026-11   5  14.60  14.58   -0.02
+27  COPX  globalxetfs.com  2026-11  10  13.59  13.59   -0.00
+28   SIL  globalxetfs.com  2026-11   1  -8.97  -8.96    0.01
+29   SIL  globalxetfs.com  2026-11   3  38.03  37.99   -0.04
+30   SIL  globalxetfs.com  2026-11   5  14.46  14.45   -0.01
+31   SIL  globalxetfs.com  2026-11  10   8.82   8.82    0.00
+32  BLOK  amplifyetfs.com  2026-11   1 -26.41 -26.43   -0.02
+33  BLOK  amplifyetfs.com  2026-11   3  27.08  26.99   -0.09
+34  BLOK  amplifyetfs.com  2026-11   5   0.42   0.30   -0.12
+35  IBUY  amplifyetfs.com  2026-11   1  -7.32  -7.34   -0.02
+36  IBUY  amplifyetfs.com  2026-11   3  12.06  12.06    0.00
+37  IBUY  amplifyetfs.com  2026-11   5  -7.08  -7.08   -0.00
+38  IBUY  amplifyetfs.com  2026-11  10   9.59   9.63    0.04
+39   SMH       vaneck.com  2026-11   1  27.90  27.93    0.03
+40   SMH       vaneck.com  2026-11   3  41.56  41.58    0.02
+41   SMH       vaneck.com  2026-11   5  24.87  24.87    0.00
+42   SMH       vaneck.com  2026-11  10  30.08  30.09    0.01
+季末收盘： {'GDX': 23, 'XBI': 34, 'XME': 21} 共 78 ；差超过 0.05% 的
+     代码    来源       季度     差%
+1   XBI  HSBC  2009-12 -1.051
+5   XBI  HSBC  2010-12 -0.816
+10  XBI  HSBC  2012-03  0.112
+21  XBI  HSBC  2014-12 -0.092
+25  XBI  HSBC  2015-12  0.171
+最大绝对差 1.051%
